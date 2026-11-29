@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — what a token would be worth</title>
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Token launch radar &middot; snapshot <span id="asof">&mdash;</span></p>
+    <h1>What would the token be worth?</h1>
+    <p class="lede">A radar over protocols that record no token yet, ranked by the implied
+    value of a token they may one day issue. The value is this board&rsquo;s own claim,
+    fitted from the protocols that already trade &mdash; never a prediction of whether
+    or when a token appears. Every row carries a farm plan with its costs and its time.</p>
+    <div class="strip" id="strip" aria-label="Snapshot integrity"></div>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-tab="board" class="tab active" id="tab-board">Ranked board</button>
+    <button type="button" data-tab="live" class="tab" id="tab-live">Already trading</button>
+    <button type="button" data-tab="model" class="tab" id="tab-model">How the model works</button>
+  </nav>
+
+  <section id="view-board" class="view" aria-label="Ranked board">
+    <div class="controls">
+      <label class="ctl">Search
+        <input type="search" id="q" placeholder="Name, slug or category" autocomplete="off">
+      </label>
+      <label class="ctl">Category
+        <select id="category"><option value="all">All categories</option></select>
+      </label>
+      <label class="ctl">Chain
+        <select id="chain"><option value="all">All chains</option></select>
+      </label>
+      <label class="ctl">Sort by
+        <select id="sort">
+          <option value="implied">Implied value</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7-day growth</option>
+          <option value="age">Age with no token</option>
+          <option value="odds">Token odds</option>
+          <option value="name">Name A&ndash;Z</option>
+        </select>
+      </label>
+      <label class="ctl check"><input type="checkbox" id="watchlist"> Watchlist only</label>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="detail" class="detail" hidden></div>
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Protocol</th>
+            <th class="num">TVL</th>
+            <th class="num">7d</th>
+            <th class="num">Age</th>
+            <th class="num">Token odds</th>
+            <th class="num">Implied value</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="note" id="board-note"></p>
+  </section>
+
+  <section id="view-live" class="view" hidden aria-label="Protocols that already trade">
+    <p class="lede small">These protocols record a token, so the market has already priced
+    them. They are never ranked on the board. Their market caps are the training set
+    the value model is fitted on &mdash; shown here so the fit can be checked against
+    its own source.</p>
+    <div class="table-wrap">
+      <table id="live-table">
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th class="num">TVL</th>
+            <th class="num">Market cap</th>
+            <th class="num">Mcap / TVL</th>
+            <th class="num">7d</th>
+          </tr>
+        </thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+    <p class="note" id="live-note"></p>
+  </section>
+
+  <section id="view-model" class="view" hidden aria-label="How the model works">
+    <h2>How the model works</h2>
+    <div id="model-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Implied value is the board&rsquo;s own claim, fitted from the snapshot in this run.
+  It is not a prediction of whether or when any protocol issues a token. Farm plans
+  are starting points: check the protocol&rsquo;s own pages before moving funds, and
+  never pay to claim a reward.</p>
+  <p id="foot-source"></p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
